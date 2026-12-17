@@ -1,0 +1,21 @@
+syntax = "proto3";
+
+package rpc;
+
+option go_package = "example.com/distributed-rpc/proto;rpcpb";
+
+// Request 是承载在帧体里的框架级信封。
+message Request {
+  string service = 1;
+  string method = 2;
+  // payload 是序列化后的业务消息；框架从不解析它的内容。
+  bytes payload = 3;
+  // timeout_ms 是发帧时剩余的调用预算（毫秒），至少为 1。
+  int64 timeout_ms = 4;
+}
+
+message Response {
+  int32 code = 1;
+  string message = 2;
+  bytes payload = 3;
+}

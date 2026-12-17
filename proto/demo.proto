@@ -1,0 +1,28 @@
+syntax = "proto3";
+
+package rpc;
+
+option go_package = "example.com/distributed-rpc/proto;rpcpb";
+
+// Empty 用于没有参数或返回值的方法。
+message Empty {}
+
+message GetUserRequest {
+  int64 id = 1;
+}
+
+message GetUserResponse {
+  int64 id = 1;
+  string name = 2;
+  // instance_id 标识处理本次调用的服务实例。
+  string instance_id = 3;
+}
+
+message SleepRequest {
+  int32 ms = 1;
+}
+
+message SleepResponse {
+  string instance_id = 1;
+  int32 slept_ms = 2;
+}

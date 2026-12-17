@@ -1,0 +1,15 @@
+.otmp/
+bin/
+scripts/
+tests/
+cmd/
+example/
+internal/
+*_test.go
+.workbuddy/
+*.exe
+*.docx
+GoRpc-项目面试问答.md
+修复前后对比.md
+*.log
+*.out
